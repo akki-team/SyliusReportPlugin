@@ -292,7 +292,7 @@ class QueryFilter implements QueryFilterInterface
     public function addProduct(array $configuration = [], string $field = 'p.id'): void
     {
         if (isset($configuration['product']) && count($configuration['product']) > 0) {
-            $products = $configuration['product']->map(function (ProductInterface $product): array {
+            $products = $configuration['product']->map(function (ProductInterface $product): ?int {
                 return $product->getId();
             })->toArray();
 
